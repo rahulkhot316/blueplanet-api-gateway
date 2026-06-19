@@ -2,21 +2,26 @@ spring:
   application:
     name: blueplanet-api-gateway
 
-  # api gateway routing configuration (pitfall: check )
+  # api gateway routing configuration (pitfall: check dependency to configure)
   cloud:
     gateway:
       server:
         webflux:
           routes:
             - id: blueplanet-student-service
-              uri: lb://blueplanet-student-service #uri: http://localhost:8081
+              uri: lb://blueplanet-student-service #uri: http://localhost:5000 #inbuilt LB used!
               predicates:
                 - Path=/student/**
 
             - id: blueplanet-teacher-service
-              uri: lb://blueplanet-teacher-service #uri: http://localhost:8082
+              uri: lb://blueplanet-teacher-service #uri: http://localhost:6000 #inbuilt LB used!
               predicates:
                 - Path=/teacher/**
+
+            - id: blueplanet-email-service
+              uri: lb://blueplanet-email-service #uri: http://localhost:7000 #inbuilt LB used!
+              predicates:
+                - Path=/email/**
 
 # for gateway debugging purpose only
 logging:
